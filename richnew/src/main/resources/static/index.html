@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大富翁多人对战游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 登录页面 -->
+        <div id="login-page" class="page active">
+            <div class="login-container">
+                <h1>大富翁</h1>
+                <p class="subtitle">多人在线回合对战</p>
+                <form id="login-form">
+                    <input type="text" id="login-username" placeholder="用户名" required autocomplete="off">
+                    <input type="password" id="login-password" placeholder="密码" required autocomplete="off">
+                    <button type="submit" class="btn btn-primary" id="login-btn">登录</button>
+                </form>
+                <p class="toggle-link">
+                    还没有账号？<a href="#" id="show-register">立即注册</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- 注册页面 -->
+        <div id="register-page" class="page">
+            <div class="register-container">
+                <h1>注册</h1>
+                <form id="register-form">
+                    <input type="text" id="register-username" placeholder="用户名" required autocomplete="off">
+                    <input type="password" id="register-password" placeholder="密码" required autocomplete="off">
+                    <input type="password" id="register-confirm-password" placeholder="确认密码" required autocomplete="off">
+                    <button type="submit" class="btn btn-primary" id="register-btn">注册</button>
+                </form>
+                <p class="toggle-link">
+                    已有账号？<a href="#" id="show-login">立即登录</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- 主界面 -->
+        <div id="main-page" class="page">
+            <header class="header">
+                <div class="user-info">
+                    <span id="user-name"></span>
+                    <span class="diamond">💎 <span id="user-diamonds">0</span></span>
+                    <span class="points">⭐ <span id="user-points">0</span></span>
+                </div>
+                <button id="logout-btn" class="btn btn-small">退出</button>
+            </header>
+
+            <nav class="main-nav">
+                <button class="nav-btn active" data-tab="match">匹配</button>
+                <button class="nav-btn" data-tab="shop">商城</button>
+                <button class="nav-btn" data-tab="inventory">仓库</button>
+            </nav>
+
+            <!-- 匹配页面 -->
+            <div id="match-tab" class="tab-content active">
+                <div id="matching-status" class="matching-status hidden">
+                    <h2>正在匹配中...</h2>
+                    <p>当前房间人数: <span id="current-players">0</span></p>
+                    <button id="cancel-match-btn" class="btn btn-secondary">取消匹配</button>
+                </div>
+
+                <div id="match-buttons" class="match-buttons">
+                    <button id="start-match-btn" class="btn btn-large">开始匹配</button>
+                    <p class="hint">点击匹配按钮加入游戏房间</p>
+                </div>
+
+                <div id="character-selection" class="character-selection hidden">
+                    <h2>选择角色</h2>
+                    <p id="character-selection-timer" class="timer">剩余时间: 30秒</p>
+                    <p>请选择一个角色开始游戏</p>
+                    <div id="character-list" class="character-list"></div>
+                </div>
+            </div>
+
+            <!-- 商城页面 -->
+            <div id="shop-tab" class="tab-content">
+                <h2>商城</h2>
+                <div id="shop-list" class="shop-list"></div>
+            </div>
+
+            <!-- 仓库页面 -->
+            <div id="inventory-tab" class="tab-content">
+                <h2>仓库</h2>
+                <div id="inventory-list" class="inventory-list"></div>
+            </div>
+        </div>
+
+        <!-- 游戏页面 -->
+        <div id="game-page" class="page">
+            <div class="game-header">
+                <div class="game-info">
+                    <span>回合: <span id="game-turn">1</span></span>
+                    <span>地图: <span id="game-map-name"></span></span>
+                    <span class="turn-timer">操作倒计时: <span id="turn-timer">30</span>秒</span>
+                </div>
+                <button id="exit-game-btn" class="btn btn-small">退出游戏</button>
+            </div>
+
+            <div class="game-container">
+                <!-- 地图区域 -->
+                <div id="game-map" class="game-map"></div>
+
+                <!-- 玩家状态区 -->
+                <div id="player-status" class="player-status"></div>
+
+                <!-- 操作区 -->
+                <div id="game-actions" class="game-actions">
+                    <button id="roll-dice-btn" class="btn btn-action">🎲 掷骰子</button>
+                    <button id="buy-land-btn" class="btn btn-action" disabled>🏠 购买土地</button>
+                    <button id="build-house-btn" class="btn btn-action" disabled>🏗️ 盖房</button>
+                    <button id="use-item-btn" class="btn btn-action" disabled>🎒 使用道具</button>
+                    <button id="use-skill-btn" class="btn btn-action" disabled>⚡ 使用技能</button>
+                    <button id="sell-land-btn" class="btn btn-action" disabled>💰 变卖房产</button>
+                    <button id="end-turn-btn" class="btn btn-action" disabled>⏹️ 结束回合</button>
+                    <button id="surrender-btn" class="btn btn-danger">🏳️ 投降</button>
+                </div>
+
+                <!-- 操作日志 -->
+                <div id="game-logs" class="game-logs"></div>
+            </div>
+        </div>
+
+        <!-- 提示框 -->
+        <div id="modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h3 id="modal-title"></h3>
+                <div id="modal-body"></div>
+            </div>
+        </div>
+
+        <!-- 道具选择弹窗 -->
+        <div id="item-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h3>选择道具</h3>
+                <div id="item-selection-list"></div>
+            </div>
+        </div>
+
+        <!-- 技能目标选择弹窗 -->
+        <div id="skill-target-modal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h3>选择目标玩家</h3>
+                <div id="skill-target-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

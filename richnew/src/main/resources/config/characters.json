@@ -1,0 +1,108 @@
+{
+  "characters": [
+    {
+      "id": 1,
+      "name": "阿强",
+      "initialMoney": 6000,
+      "skill": {
+        "name": "房产原价售",
+        "description": "可原价出售房产",
+        "cdTurns": 5
+      },
+      "avatar": "1.jpg",
+      "purchaseType": "free",
+      "price": 0
+    },
+    {
+      "id": 2,
+      "name": "阿帅",
+      "initialMoney": 6000,
+      "skill": {
+        "name": "半价购地",
+        "description": "在别人土地上时可以半价购买该土地",
+        "cdTurns": 5
+      },
+      "avatar": "2.jpg",
+      "purchaseType": "free",
+      "price": 0
+    },
+    {
+      "id": 3,
+      "name": "阿兰",
+      "initialMoney": 6000,
+      "skill": {
+        "name": "金钱掠夺",
+        "description": "获取指定玩家的30%金钱",
+        "cdTurns": 5
+      },
+      "avatar": "3.jpg",
+      "purchaseType": "free",
+      "price": 0
+    },
+    {
+      "id": 4,
+      "name": "左慈",
+      "initialMoney": 6000,
+      "skill": {
+        "name": "技能互换",
+        "description": "与别人互换技能，财产和技能的CD时间不变",
+        "cdTurns": 5
+      },
+      "avatar": "4.jpg",
+      "purchaseType": "paid",
+      "price": 30
+    },
+    {
+      "id": 5,
+      "name": "刘禅",
+      "initialMoney": 6000,
+      "skill": {
+        "name": "房产互换",
+        "description": "与别人互换房产",
+        "cdTurns": 5
+      },
+      "avatar": "5.jpg",
+      "purchaseType": "paid",
+      "price": 20
+    },
+    {
+      "id": 6,
+      "name": "刘备",
+      "initialMoney": 6000,
+      "skill": {
+        "name": "道具互换",
+        "description": "与别人互换道具",
+        "cdTurns": 5
+      },
+      "avatar": "6.jpg",
+      "purchaseType": "paid",
+      "price": 20
+    },
+    {
+      "id": 7,
+      "name": "张辽",
+      "initialMoney": 6000,
+      "skill": {
+        "name": "金钱互换",
+        "description": "与别人互换金钱",
+        "cdTurns": 5
+      },
+      "avatar": "7.jpg",
+      "purchaseType": "paid",
+      "price": 20
+    },
+    {
+      "id": 8,
+      "name": "吕布",
+      "initialMoney": 6000,
+      "skill": {
+        "name": "毁地",
+        "description": "摧毁指定玩家一块土地（回归无主之地）",
+        "cdTurns": 5
+      },
+      "avatar": "8.jpg",
+      "purchaseType": "paid",
+      "price": 10
+    }
+  ]
+}

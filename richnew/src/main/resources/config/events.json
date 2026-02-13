@@ -1,0 +1,156 @@
+{
+  "events": [
+    {
+      "id": 1,
+      "description": "捡到钱包，获得500元",
+      "effect": {
+        "type": "money",
+        "value": 500
+      }
+    },
+    {
+      "id": 2,
+      "description": "彩票中奖，获得1000元",
+      "effect": {
+        "type": "money",
+        "value": 1000
+      }
+    },
+    {
+      "id": 3,
+      "description": "投资成功，获得2000元",
+      "effect": {
+        "type": "money",
+        "value": 2000
+      }
+    },
+    {
+      "id": 4,
+      "description": "获得神秘宝箱，得到一个随机道具",
+      "effect": {
+        "type": "random_item"
+      }
+    },
+    {
+      "id": 5,
+      "description": "获得护身符，免疫一次技能或道具攻击",
+      "effect": {
+        "type": "immunity"
+      }
+    },
+    {
+      "id": 6,
+      "description": "神清气爽，技能CD归0",
+      "effect": {
+        "type": "reset_skill_cd"
+      }
+    },
+    {
+      "id": 7,
+      "description": "钱包丢失，损失500元",
+      "effect": {
+        "type": "money",
+        "value": -500
+      }
+    },
+    {
+      "id": 8,
+      "description": "生病住院，支付1000元医药费",
+      "effect": {
+        "type": "money",
+        "value": -1000
+      }
+    },
+    {
+      "id": 9,
+      "description": "投资失败，损失1500元",
+      "effect": {
+        "type": "money",
+        "value": -1500
+      }
+    },
+    {
+      "id": 10,
+      "description": "遭遇小偷，损失1个道具",
+      "effect": {
+        "type": "lose_item"
+      }
+    },
+    {
+      "id": 11,
+      "description": "意外事故，损失2000元",
+      "effect": {
+        "type": "money",
+        "value": -2000
+      }
+    },
+    {
+      "id": 12,
+      "description": "诅咒降临，技能CD变为上限",
+      "effect": {
+        "type": "max_skill_cd"
+      }
+    },
+    {
+      "id": 13,
+      "description": "幸运抽奖，获得300元",
+      "effect": {
+        "type": "money",
+        "value": 300
+      }
+    },
+    {
+      "id": 14,
+      "description": "商店打折，获得800元优惠",
+      "effect": {
+        "type": "money",
+        "value": 800
+      }
+    },
+    {
+      "id": 15,
+      "description": "被罚款，损失300元",
+      "effect": {
+        "type": "money",
+        "value": -300
+      }
+    },
+    {
+      "id": 16,
+      "description": "收到礼物，获得600元",
+      "effect": {
+        "type": "money",
+        "value": 600
+      }
+    },
+    {
+      "id": 17,
+      "description": "遭遇诈骗，损失800元",
+      "effect": {
+        "type": "money",
+        "value": -800
+      }
+    },
+    {
+      "id": 18,
+      "description": "获得神秘力量，获得一个随机道具",
+      "effect": {
+        "type": "random_item"
+      }
+    },
+    {
+      "id": 19,
+      "description": "精神萎靡，损失1个道具",
+      "effect": {
+        "type": "lose_item"
+      }
+    },
+    {
+      "id": 20,
+      "description": "获得祝福，技能CD归0",
+      "effect": {
+        "type": "reset_skill_cd"
+      }
+    }
+  ]
+}

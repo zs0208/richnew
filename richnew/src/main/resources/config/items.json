@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "抢夺卡",
+      "description": "抢夺别人道具",
+      "type": "rob_item"
+    },
+    {
+      "id": 2,
+      "name": "均富卡",
+      "description": "可以选择一人平均两人金钱",
+      "type": "equalize_money"
+    },
+    {
+      "id": 3,
+      "name": "破坏卡",
+      "description": "可让别人一块土地变为无主之地",
+      "type": "destroy_land"
+    },
+    {
+      "id": 4,
+      "name": "道具交换卡",
+      "description": "与1人交换道具",
+      "type": "swap_items"
+    },
+    {
+      "id": 5,
+      "name": "遥控卡",
+      "description": "可以指定骰子数",
+      "type": "control_dice"
+    },
+    {
+      "id": 6,
+      "name": "技能交换卡",
+      "description": "与1人交换角色技能，双方技能CD归0",
+      "type": "swap_skill"
+    }
+  ]
+}

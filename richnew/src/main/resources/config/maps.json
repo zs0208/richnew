@@ -1,0 +1,257 @@
+{
+  "maps": [
+    {
+      "id": 1,
+      "name": "中国",
+      "cells": [
+        {
+          "index": 0,
+          "type": "start",
+          "name": "起点"
+        },
+        {
+          "index": 1,
+          "type": "land",
+          "name": "北京",
+          "price": 1000,
+          "baseRent": 100
+        },
+        {
+          "index": 2,
+          "type": "land",
+          "name": "上海",
+          "price": 1200,
+          "baseRent": 120
+        },
+        {
+          "index": 3,
+          "type": "item",
+          "name": "道具点"
+        },
+        {
+          "index": 4,
+          "type": "land",
+          "name": "广州",
+          "price": 1100,
+          "baseRent": 110
+        },
+        {
+          "index": 5,
+          "type": "random_event",
+          "name": "随机事件"
+        },
+        {
+          "index": 6,
+          "type": "land",
+          "name": "深圳",
+          "price": 1300,
+          "baseRent": 130
+        },
+        {
+          "index": 7,
+          "type": "land",
+          "name": "杭州",
+          "price": 1100,
+          "baseRent": 110
+        },
+        {
+          "index": 8,
+          "type": "item",
+          "name": "道具点"
+        },
+        {
+          "index": 9,
+          "type": "land",
+          "name": "成都",
+          "price": 1000,
+          "baseRent": 100
+        },
+        {
+          "index": 10,
+          "type": "random_event",
+          "name": "随机事件"
+        },
+        {
+          "index": 11,
+          "type": "land",
+          "name": "西安",
+          "price": 900,
+          "baseRent": 90
+        },
+        {
+          "index": 12,
+          "type": "land",
+          "name": "武汉",
+          "price": 1000,
+          "baseRent": 100
+        },
+        {
+          "index": 13,
+          "type": "random_event",
+          "name": "随机事件"
+        },
+        {
+          "index": 14,
+          "type": "land",
+          "name": "重庆",
+          "price": 1100,
+          "baseRent": 110
+        },
+        {
+          "index": 15,
+          "type": "item",
+          "name": "道具点"
+        },
+        {
+          "index": 16,
+          "type": "land",
+          "name": "南京",
+          "price": 1000,
+          "baseRent": 100
+        },
+        {
+          "index": 17,
+          "type": "land",
+          "name": "天津",
+          "price": 900,
+          "baseRent": 90
+        },
+        {
+          "index": 18,
+          "type": "random_event",
+          "name": "随机事件"
+        },
+        {
+          "index": 19,
+          "type": "land",
+          "name": "苏州",
+          "price": 1100,
+          "baseRent": 110
+        },
+        {
+          "index": 20,
+          "type": "jail",
+          "name": "监狱"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "南京",
+      "cells": [
+        {
+          "index": 0,
+          "type": "start",
+          "name": "起点"
+        },
+        {
+          "index": 1,
+          "type": "land",
+          "name": "新街口",
+          "price": 1000,
+          "baseRent": 100
+        },
+        {
+          "index": 2,
+          "type": "land",
+          "name": "夫子庙",
+          "price": 1200,
+          "baseRent": 120
+        },
+        {
+          "index": 3,
+          "type": "item",
+          "name": "道具点"
+        },
+        {
+          "index": 4,
+          "type": "land",
+          "name": "玄武湖",
+          "price": 1100,
+          "baseRent": 110
+        },
+        {
+          "index": 5,
+          "type": "random_event",
+          "name": "随机事件"
+        },
+        {
+          "index": 6,
+          "type": "land",
+          "name": "中山陵",
+          "price": 1300,
+          "baseRent": 130
+        },
+        {
+          "index": 7,
+          "type": "item",
+          "name": "道具点"
+        },
+        {
+          "index": 8,
+          "type": "random_event",
+          "name": "随机事件"
+        },
+        {
+          "index": 9,
+          "type": "land",
+          "name": "紫金山",
+          "price": 1000,
+          "baseRent": 100
+        },
+        {
+          "index": 10,
+          "type": "random_event",
+          "name": "随机事件"
+        },
+        {
+          "index": 11,
+          "type": "land",
+          "name": "总统府",
+          "price": 1200,
+          "baseRent": 120
+        },
+        {
+          "index": 12,
+          "type": "jail",
+          "name": "监狱"
+        },
+        {
+          "index": 13,
+          "type": "land",
+          "name": "小行",
+          "price": 1000,
+          "baseRent": 150
+        },
+        {
+          "index": 14,
+          "type": "land",
+          "name": "雨花台",
+          "price": 1200,
+          "baseRent": 120
+        },
+        {
+          "index": 15,
+          "type": "land",
+          "name": "小行小学",
+          "price": 1200,
+          "baseRent": 120
+        },
+        {
+          "index": 16,
+          "type": "land",
+          "name": "雨花台中学",
+          "price": 1200,
+          "baseRent": 120
+        },
+        {
+          "index": 17,
+          "type": "land",
+          "name": "安德门",
+          "price": 1200,
+          "baseRent": 120
+        }
+      ]
+    }
+  ]
+}

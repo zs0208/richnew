@@ -1,0 +1,25 @@
+{
+  "products": [
+    {
+      "id": 1001,
+      "name": "高人一等",
+      "description": "游戏开始时初始资金+1000",
+      "price": 1,
+      "type": "consumable",
+      "effect": {
+        "type": "start_bonus_money",
+        "value": 1000
+      }
+    },
+    {
+      "id": 1002,
+      "name": "天材地宝",
+      "description": "游戏开始时获得一个随机道具",
+      "price": 1,
+      "type": "consumable",
+      "effect": {
+        "type": "start_random_item"
+      }
+    }
+  ]
+}

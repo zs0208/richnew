@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        .test-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .test-btn:active {
+            background: #0056b3;
+            transform: scale(0.98);
+        }
+        #log {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 12px;
+        }
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-bottom: 1px solid #ddd;
+        }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+    </style>
+</head>
+<body>
+    <h1>功能测试页面</h1>
+
+    <div>
+        <h3>按钮测试</h3>
+        <button class="test-btn" id="test1">测试按钮1 (onclick)</button>
+        <button class="test-btn" id="test2">测试按钮2 (addEventListener)</button>
+        <button class="test-btn" id="test3">测试按钮3 (touchstart)</button>
+    </div>
+
+    <div>
+        <h3>表单测试</h3>
+        <form id="test-form">
+            <input type="text" id="username" placeholder="用户名" style="width: 100%; padding: 10px; margin: 5px 0;">
+            <input type="password" id="password" placeholder="密码" style="width: 100%; padding: 10px; margin: 5px 0;">
+            <button type="submit" class="test-btn">提交表单</button>
+        </form>
+    </div>
+
+    <div>
+        <h3>API测试</h3>
+        <button class="test-btn" id="test-register">测试注册API</button>
+        <button class="test-btn" id="test-login">测试登录API</button>
+    </div>
+
+    <div id="log">
+        <h3>日志</h3>
+    </div>
+
+    <script>
+        const logDiv = document.getElementById('log');
+
+        function addLog(message, type = 'info') {
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logDiv.appendChild(entry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(message);
+        }
+
+        // 测试1: onclick属性
+        document.getElementById('test1').onclick = function() {
+            addLog('测试1: onclick触发了', 'success');
+        };
+
+        // 测试2: addEventListener
+        document.getElementById('test2').addEventListener('click', function() {
+            addLog('测试2: addEventListener click触发了', 'success');
+        });
+
+        // 测试3: touchstart
+        document.getElementById('test3').addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            addLog('测试3: touchstart触发了', 'success');
+        });
+
+        // 测试4: 表单提交
+        document.getElementById('test-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            addLog(`表单提交: 用户名=${username}, 密码=${password}`, 'info');
+        });
+
+        // 测试5: 注册API
+        document.getElementById('test-register').addEventListener('click', async function() {
+            const username = 'test_' + Date.now();
+            const password = '123456';
+
+            addLog(`开始注册测试: 用户名=${username}`, 'info');
+
+            try {
+                const response = await fetch('http://localhost:8080/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                addLog(`注册API响应状态: ${response.status}`, 'info');
+
+                const data = await response.json();
+                addLog(`注册API响应数据: ${JSON.stringify(data)}`, response.ok ? 'success' : 'error');
+            } catch (error) {
+                addLog(`注册API错误: ${error.message}`, 'error');
+            }
+        });
+
+        // 测试6: 登录API
+        document.getElementById('test-login').addEventListener('click', async function() {
+            const username = 'testuser';
+            const password = '123456';
+
+            addLog(`开始登录测试: 用户名=${username}`, 'info');
+
+            try {
+                const response = await fetch('http://localhost:8080/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                addLog(`登录API响应状态: ${response.status}`, 'info');
+
+                const data = await response.json();
+                addLog(`登录API响应数据: ${JSON.stringify(data)}`, response.ok ? 'success' : 'error');
+            } catch (error) {
+                addLog(`登录API错误: ${error.message}`, 'error');
+            }
+        });
+
+        // 页面加载完成
+        window.addEventListener('load', function() {
+            addLog('页面加载完成', 'success');
+            addLog('用户代理: ' + navigator.userAgent, 'info');
+            addLog('屏幕尺寸: ' + window.innerWidth + 'x' + window.innerHeight, 'info');
+        });
+
+        // 触摸事件检测
+        document.addEventListener('touchstart', function() {
+            addLog('检测到触摸事件', 'info');
+        }, { once: true });
+    </script>
+</body>
+</html>
